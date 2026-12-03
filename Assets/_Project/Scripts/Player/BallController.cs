@@ -5,12 +5,9 @@ using UnityEngine.InputSystem;
 public class BallController : MonoBehaviour
 {
     [Header("Movement Settings")]
-    [SerializeField] private float moveForce = 15f;
+    [SerializeField] private float moveForce = 25f;
     [SerializeField] private float maxSpeed = 20f;
     [SerializeField] private Transform cameraTransform;
-
-    [Header("Visual Model (Optional)")]
-    [SerializeField] private Transform modelTransform;
 
     [Header("Physics Damping")]
     [SerializeField] private float brakeDamping = 2f;
@@ -22,6 +19,10 @@ public class BallController : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+
+        rb.interpolation = RigidbodyInterpolation.Interpolate;
+        rb.collisionDetectionMode = CollisionDetectionMode.Continuous;
+
         rb.linearDamping = defaultDamping;
         rb.angularDamping = defaultDamping;
 
@@ -59,7 +60,8 @@ public class BallController : MonoBehaviour
         {
             rb.linearDamping = defaultDamping;
 
-            if (rb.linearVelocity.magnitude < maxSpeed)
+            Vector3 horizontalVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+            if (horizontalVelocity.magnitude < maxSpeed)
             {
                 rb.AddForce(moveDirection * moveForce, ForceMode.Force);
             }

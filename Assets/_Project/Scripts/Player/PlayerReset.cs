@@ -3,13 +3,13 @@ using UnityEngine;
 public class PlayerReset : MonoBehaviour
 {
     [SerializeField] private float fallThresholdY = -10f;
-    private Vector3 spawnPosition;
+    private Vector3 currentSpawnPosition;
     private Rigidbody rb;
 
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
-        spawnPosition = transform.position;
+        currentSpawnPosition = transform.position;
     }
 
     private void Update()
@@ -22,12 +22,13 @@ public class PlayerReset : MonoBehaviour
 
     public void SetSpawnPosition(Vector3 newSpawn)
     {
-        spawnPosition = newSpawn;
+        currentSpawnPosition = newSpawn;
+        Debug.Log("Checkpoint Updated to: " + newSpawn);
     }
 
-    public void ResetToSpawn()
+    public void ResetToSpawn() 
     {
-        transform.position = spawnPosition;
+        transform.position = currentSpawnPosition;
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
     }
