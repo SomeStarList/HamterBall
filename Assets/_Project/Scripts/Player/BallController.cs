@@ -9,6 +9,17 @@ public class BallController : MonoBehaviour
     [SerializeField] private float maxSpeed = 20f;
     [SerializeField] private Transform cameraTransform;
 
+    [Header("Visual Transforms")]
+    [Tooltip("GameObject Ball 1")]
+    [SerializeField] private Transform Ball;
+
+    [Tooltip("GameObject Hammy")]
+    [SerializeField] private Transform Hammy;
+
+    [Header("Rotation Settings")]
+    [SerializeField] private float ballRollSpeed = 50f;
+    [SerializeField] private float hamsterTurnSpeed = 10f;
+
     [Header("Physics Damping")]
     [SerializeField] private float brakeDamping = 2f;
     [SerializeField] private float defaultDamping = 0.5f;
@@ -22,6 +33,8 @@ public class BallController : MonoBehaviour
 
         rb.interpolation = RigidbodyInterpolation.Interpolate;
         rb.collisionDetectionMode = CollisionDetectionMode.Continuous;
+
+        rb.constraints = RigidbodyConstraints.FreezeRotation;
 
         rb.linearDamping = defaultDamping;
         rb.angularDamping = defaultDamping;
@@ -40,6 +53,11 @@ public class BallController : MonoBehaviour
     private void FixedUpdate()
     {
         MoveBall();
+    }
+
+    private void Update()
+    {
+        UpdateVisualRotations();
     }
 
     private void MoveBall()
@@ -69,6 +87,29 @@ public class BallController : MonoBehaviour
         else
         {
             rb.linearDamping = brakeDamping;
+        }
+    }
+
+    private void UpdateVisualRotations()
+    {
+        Vector3 horizontalVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+        float currentSpeed = horizontalVelocity.magnitude;
+
+        if (currentSpeed > 0.1f)
+        {
+            Vector3 moveDir = horizontalVelocity.normalized;
+
+            if (Ball != null)
+            {
+                Vector3 rotationAxis = Vector3.Cross(Vector3.up, moveDir);
+                Ball.Rotate(rotationAxis, currentSpeed * ballRollSpeed * Time.deltaTime, Space.World);
+            }
+
+            if (Hammy != null)
+            {
+                Quaternion targetRotation = Quaternion.LookRotation(moveDir);
+                Hammy.rotation = Quaternion.Slerp(Hammy.rotation, targetRotation, hamsterTurnSpeed * Time.deltaTime);
+            }
         }
     }
 }
