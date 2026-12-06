@@ -41,6 +41,11 @@ public class CameraController : MonoBehaviour
     {
         if (target == null) return;
 
+        if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+        {
+            return;
+        }
+
         if (Mouse.current != null)
         {
             Vector2 mouseDelta = Mouse.current.delta.ReadValue();

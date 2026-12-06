@@ -47,11 +47,23 @@ public class BallController : MonoBehaviour
 
     public void OnMove(InputValue value)
     {
+        if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+        {
+            moveInput = Vector2.zero;
+            return;
+        }
+
         moveInput = value.Get<Vector2>();
     }
 
     private void FixedUpdate()
     {
+        if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+        {
+            rb.linearDamping = brakeDamping;
+            return;
+        }
+
         MoveBall();
     }
 
