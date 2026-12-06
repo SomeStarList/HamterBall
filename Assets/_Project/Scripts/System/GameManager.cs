@@ -26,6 +26,11 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        CurrentState = GameState.Playing;
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
         if (winPanel != null) winPanel.SetActive(false);
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
 
