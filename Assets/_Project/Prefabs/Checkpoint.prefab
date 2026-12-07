@@ -76,6 +76,7 @@ MonoBehaviour:
   raiseHeight: 2.4
   raiseSpeed: 3
   bonusTime: 10
+  bonusTimeUIPrefab: {fileID: 3249463915653648078, guid: f93c39f09c147d341956ce4988fd2424, type: 3}
 --- !u!1001 &1389103112551786191
 PrefabInstance:
   m_ObjectHideFlags: 0

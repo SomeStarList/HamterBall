@@ -16,6 +16,16 @@ public class BallController : MonoBehaviour
     [Tooltip("GameObject Hammy")]
     [SerializeField] private Transform Hammy;
 
+    [Header("Hamster Animation")]
+    [Tooltip("ลาก Animator ของ Hammy มาใส่")]
+    [SerializeField] private Animator hamsterAnimator;
+
+    [Tooltip("ชื่อ Parameter ใน Animator")]
+    [SerializeField] private string animationParamName = "Input X";
+
+    [Tooltip("ความนุ่มนวลในการเปลี่ยนท่าทาง")]
+    [SerializeField] private float animDampTime = 0.1f;
+
     [Header("Rotation Settings")]
     [SerializeField] private float ballRollSpeed = 50f;
     [SerializeField] private float hamsterTurnSpeed = 10f;
@@ -26,6 +36,7 @@ public class BallController : MonoBehaviour
 
     private Rigidbody rb;
     private Vector2 moveInput;
+    private int animParamHash;
 
     private void Awake()
     {
@@ -42,6 +53,13 @@ public class BallController : MonoBehaviour
         if (cameraTransform == null && Camera.main != null)
         {
             cameraTransform = Camera.main.transform;
+        }
+
+        animParamHash = Animator.StringToHash(animationParamName);
+
+        if (hamsterAnimator == null && Hammy != null)
+        {
+            hamsterAnimator = Hammy.GetComponentInChildren<Animator>();
         }
     }
 
@@ -69,7 +87,7 @@ public class BallController : MonoBehaviour
 
     private void Update()
     {
-        UpdateVisualRotations();
+        UpdateVisualRotationsAndAnimation();
     }
 
     private void MoveBall()
@@ -102,10 +120,16 @@ public class BallController : MonoBehaviour
         }
     }
 
-    private void UpdateVisualRotations()
+    private void UpdateVisualRotationsAndAnimation()
     {
         Vector3 horizontalVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
         float currentSpeed = horizontalVelocity.magnitude;
+
+        if (hamsterAnimator != null)
+        {
+            float animSpeedValue = (currentSpeed < 0.05f) ? 0f : currentSpeed;
+            hamsterAnimator.SetFloat(animParamHash, animSpeedValue, animDampTime, Time.deltaTime);
+        }
 
         if (currentSpeed > 0.1f)
         {
