@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 
 [RequireComponent(typeof(Collider))]
@@ -20,9 +19,6 @@ public class Checkpoint : MonoBehaviour
 
     [Header("Time Bonus")]
     [SerializeField] private float bonusTime = 10f;
-
-    [Header("UI Feedback")]
-    [SerializeField] private GameObject bonusTimeUIPrefab;
 
     private CheckpointManager manager;
     private int checkpointIndex = -1;
@@ -81,14 +77,9 @@ public class Checkpoint : MonoBehaviour
             Vector3 worldSpawnPos = transform.position + transform.TransformDirection(spawnOffset);
             playerReset.SetSpawnPosition(worldSpawnPos);
 
-            if (bonusTime > 0f)
+            if (TimerManager.Instance != null && bonusTime > 0f)
             {
-                if (TimerManager.Instance != null)
-                {
-                    TimerManager.Instance.AddTime(bonusTime);
-                }
-
-                ShowBonusTimePopup();
+                TimerManager.Instance.AddTime(bonusTime);
             }
 
             if (flagTransform != null)
@@ -96,22 +87,6 @@ public class Checkpoint : MonoBehaviour
                 targetFlagPosition = flagTransform.localPosition + new Vector3(0f, raiseHeight, 0f);
                 isRaisingFlag = true;
             }
-        }
-    }
-
-    private void ShowBonusTimePopup()
-    {
-        if (bonusTimeUIPrefab == null) return;
-
-        Canvas hudCanvas = FindAnyObjectByType<Canvas>();
-        if (hudCanvas == null) return;
-
-        GameObject popupObj = Instantiate(bonusTimeUIPrefab, hudCanvas.transform);
-
-        FloatingText floatingText = popupObj.GetComponent<FloatingText>();
-        if (floatingText != null)
-        {
-            floatingText.Setup($"+{bonusTime:0}s", Color.green);
         }
     }
 }
