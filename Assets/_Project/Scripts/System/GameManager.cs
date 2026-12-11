@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
@@ -11,6 +12,8 @@ public class GameManager : MonoBehaviour
     [Header("UI Panels")]
     [SerializeField] private GameObject winPanel;
     [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private GameObject pausePanel;
+    [SerializeField] private LeaderboardUI leaderboardUI;
 
     private void Awake()
     {
@@ -26,13 +29,14 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        Time.timeScale = 1f;
         CurrentState = GameState.Playing;
 
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        LockCursor();
 
         if (winPanel != null) winPanel.SetActive(false);
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
+        if (pausePanel != null) pausePanel.SetActive(false);
 
         if (TimerManager.Instance != null)
         {
@@ -48,15 +52,77 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        // กด Esc เพื่อสลับโหมด Pause / Resume (ทำงานเฉพาะตอนกำลังเล่นหรือกำลังพักเกมเท่านั้น)
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            if (CurrentState == GameState.Playing)
+            {
+                PauseGame();
+            }
+            else if (CurrentState == GameState.Paused)
+            {
+                ResumeGame();
+            }
+        }
+    }
+
+    public void PauseGame()
+    {
+        if (CurrentState != GameState.Playing) return;
+
+        CurrentState = GameState.Paused;
+        Time.timeScale = 0f;
+
+        if (TimerManager.Instance != null)
+        {
+            TimerManager.Instance.PauseTimer();
+        }
+
+        UnlockCursor();
+
+        if (pausePanel != null)
+        {
+            pausePanel.SetActive(true);
+        }
+
+        Debug.Log("[GameManager] Game Paused.");
+    }
+
+    public void ResumeGame()
+    {
+        if (CurrentState != GameState.Paused) return;
+
+        CurrentState = GameState.Playing;
+        Time.timeScale = 1f;
+
+        if (TimerManager.Instance != null)
+        {
+            TimerManager.Instance.StartTimer();
+        }
+
+        LockCursor();
+
+        if (pausePanel != null)
+        {
+            pausePanel.SetActive(false);
+        }
+
+        Debug.Log("[GameManager] Game Resumed.");
+    }
+
     public void HandleWin()
     {
         if (CurrentState != GameState.Playing) return;
 
         CurrentState = GameState.GameWin;
 
+        float remainingTime = 0f;
         if (TimerManager.Instance != null)
         {
             TimerManager.Instance.PauseTimer();
+            remainingTime = TimerManager.Instance.GetCurrentTime();
         }
 
         UnlockCursor();
@@ -66,8 +132,14 @@ public class GameManager : MonoBehaviour
             winPanel.SetActive(true);
         }
 
+        if (leaderboardUI != null)
+        {
+            leaderboardUI.DisplayPlayerResult(remainingTime);
+        }
+
         Debug.Log("[GameManager] Stage Cleared! YOU WIN!");
     }
+
     public void HandleGameOver()
     {
         if (CurrentState != GameState.Playing) return;
@@ -89,10 +161,22 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
+    public void LoadMainMenu(string mainMenuSceneName)
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(mainMenuSceneName);
+    }
+
     public void LoadNextStage(string nextSceneName)
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(nextSceneName);
+    }
+
+    private void LockCursor()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     private void UnlockCursor()
