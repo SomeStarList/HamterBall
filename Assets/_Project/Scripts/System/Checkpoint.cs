@@ -41,6 +41,11 @@ public class Checkpoint : MonoBehaviour
         manager = checkpointManager;
         checkpointIndex = index;
     }
+    
+    public Vector3 GetSpawnPosition()
+    {
+        return transform.position + transform.TransformDirection(spawnOffset);
+    }
 
     private void Update()
     {
@@ -74,7 +79,7 @@ public class Checkpoint : MonoBehaviour
 
             isActivated = true;
 
-            Vector3 worldSpawnPos = transform.position + transform.TransformDirection(spawnOffset);
+            Vector3 worldSpawnPos = GetSpawnPosition();
             playerReset.SetSpawnPosition(worldSpawnPos);
 
             if (TimerManager.Instance != null && bonusTime > 0f)

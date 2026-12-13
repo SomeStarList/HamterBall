@@ -54,7 +54,6 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        // กด Esc เพื่อสลับโหมด Pause / Resume (ทำงานเฉพาะตอนกำลังเล่นหรือกำลังพักเกมเท่านั้น)
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             if (CurrentState == GameState.Playing)
