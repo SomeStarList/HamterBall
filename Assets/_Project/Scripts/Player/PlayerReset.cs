@@ -4,24 +4,20 @@ using UnityEngine.InputSystem;
 
 public class PlayerReset : MonoBehaviour
 {
-    [Header("Fall Reset Settings")]
-    [SerializeField] private float fallThresholdY = -10f;
+    [Header("Reset Settings")]
+    [SerializeField] private float fallThreshold = -10f;
+    [SerializeField] private float holdRDuration = 1.0f;
 
-    [Header("Hold R to Respawn Settings")]
-    [Tooltip("ระยะเวลาที่ต้องกด R ค้างไว้ (วินาที)")]
-    [SerializeField] private float holdDuration = 1.0f;
-
-    [Header("UI Events")]
-    public UnityEvent<float> OnHoldRProgressChanged;
-    public UnityEvent OnHoldRComplete;
-    public UnityEvent OnHoldRCancelled;
+    public UnityEvent<float> OnHoldRProgressChanged = new UnityEvent<float>();
+    public UnityEvent OnHoldRComplete = new UnityEvent();
+    public UnityEvent OnHoldRCancelled = new UnityEvent();
 
     private Vector3 currentSpawnPosition;
     private Rigidbody rb;
-    private float rHoldTimer = 0f;
+    private float holdRTimer = 0f;
     private bool isHoldingR = false;
 
-    private void Start()
+    private void Awake()
     {
         rb = GetComponent<Rigidbody>();
         currentSpawnPosition = transform.position;
@@ -29,72 +25,70 @@ public class PlayerReset : MonoBehaviour
 
     private void Update()
     {
-        if (transform.position.y < fallThresholdY)
-        {
-            ResetToSpawn();
-            CancelHoldR();
-        }
-
-        HandleHoldRToRespawn();
-    }
-
-    private void HandleHoldRToRespawn()
-    {
-        if (Keyboard.current == null) return;
-
         if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing)
         {
-            if (rHoldTimer > 0f) CancelHoldR();
+            CancelHoldR();
             return;
         }
 
-        if (Keyboard.current.rKey.isPressed)
+        if (transform.position.y < fallThreshold)
         {
-            rHoldTimer += Time.deltaTime;
-            float progress = Mathf.Clamp01(rHoldTimer / holdDuration);
+            CancelHoldR();
+            ResetToSpawn();
+            return;
+        }
 
+        if (Keyboard.current != null && Keyboard.current.rKey.isPressed)
+        {
+            isHoldingR = true;
+            holdRTimer += Time.deltaTime;
+
+            float progress = Mathf.Clamp01(holdRTimer / holdRDuration);
             OnHoldRProgressChanged?.Invoke(progress);
 
-            if (rHoldTimer >= holdDuration && !isHoldingR)
+            if (holdRTimer >= holdRDuration)
             {
-                isHoldingR = true;
-                ResetToSpawn();
+                isHoldingR = false;
+                holdRTimer = 0f;
                 OnHoldRComplete?.Invoke();
-                Debug.Log("[PlayerReset] Player held 'R' to respawn at checkpoint.");
+                ResetToSpawn();
             }
         }
-        else
+        else if (isHoldingR)
         {
-            if (rHoldTimer > 0f)
-            {
-                CancelHoldR();
-            }
+            CancelHoldR();
         }
     }
 
     private void CancelHoldR()
     {
-        rHoldTimer = 0f;
-        isHoldingR = false;
-        OnHoldRCancelled?.Invoke();
+        if (isHoldingR || holdRTimer > 0f)
+        {
+            isHoldingR = false;
+            holdRTimer = 0f;
+            OnHoldRCancelled?.Invoke();
+        }
     }
 
-    public void SetSpawnPosition(Vector3 newSpawn)
+    public void SetSpawnPosition(Vector3 newSpawnPos)
     {
-        currentSpawnPosition = newSpawn;
-        Debug.Log("Checkpoint Updated to: " + newSpawn);
+        currentSpawnPosition = newSpawnPos;
     }
 
     public void ResetToSpawn()
     {
-        transform.position = currentSpawnPosition;
-
         if (rb != null)
         {
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
-        }
 
-        rHoldTimer = 0f;
+            rb.position = currentSpawnPosition;
+            transform.position = currentSpawnPosition;
+            Physics.SyncTransforms();
+        }
+        else
+        {
+            transform.position = currentSpawnPosition;
+        }
     }
 }
