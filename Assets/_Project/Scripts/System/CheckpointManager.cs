@@ -41,7 +41,6 @@ public class CheckpointManager : MonoBehaviour
 
     private void Update()
     {
-        // กด F4 เพื่อวาร์ปไป Checkpoint ถัดไป
         if (enableCheatWarp && Keyboard.current != null && Keyboard.current.f4Key.wasPressedThisFrame)
         {
             if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing)

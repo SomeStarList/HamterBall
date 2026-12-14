@@ -44,13 +44,11 @@ public class RespawnUI : MonoBehaviour
     {
         if (respawnText == null) return;
 
-        // แสดงผล UI เมื่อเริ่มกด
         if (!respawnText.gameObject.activeSelf)
         {
             respawnText.gameObject.SetActive(true);
         }
 
-        // เช็กเงื่อนไขแสดงจุด . ตามเปอร์เซ็นต์
         string dots = "";
         if (progress >= 0.90f)
         {

@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2056643507898530953
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2818359818058328355}
+  - component: {fileID: 3857452640871091569}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2818359818058328355
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056643507898530953}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3857452640871091569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056643507898530953}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c825ffee9fca03043afc58f178a5dd02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  sfxSource: {fileID: 0}
+  BtnPopSound: {fileID: 8300000, guid: 41fb7d5e3ca7faa429aea1b7a0279fbe, type: 3}
+  RespawnSound: {fileID: 8300000, guid: e494d11a351652d4f9be915ae400933a, type: 3}
+  Checkpoint_FlagSound: {fileID: 8300000, guid: a83320f6ca832aa41bcd98c0937e2374, type: 3}
+  WinSound: {fileID: 8300000, guid: ae449c83cef6f8b40ba1b67041e1e700, type: 3}
+  GameOverSound: {fileID: 8300000, guid: bcdb3d88e1c70b341938d434c881880e, type: 3}
+  TimerWarningSound: {fileID: 8300000, guid: 5769767a0e14e2b46a817417ed9afcb2, type: 3}

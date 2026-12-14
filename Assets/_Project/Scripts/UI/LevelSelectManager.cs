@@ -28,7 +28,7 @@ public class LevelSelectManager : MonoBehaviour
     {
         if (string.IsNullOrEmpty(sceneName) || !Application.CanStreamedLevelBeLoaded(sceneName))
         {
-            Debug.LogWarning($"[LevelSelectManager] Scene '{sceneName}' ยังไม่มีใน Build Settings -> เปิด Popup");
+            Debug.LogWarning($"[LevelSelectManager] Scene '{sceneName}' ยังไม่มีใน Build Settings");
             ShowPopup();
             return;
         }

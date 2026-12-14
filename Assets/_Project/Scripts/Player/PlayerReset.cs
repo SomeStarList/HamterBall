@@ -40,7 +40,15 @@ public class PlayerReset : MonoBehaviour
 
         if (Keyboard.current != null && Keyboard.current.rKey.isPressed)
         {
-            isHoldingR = true;
+            if (!isHoldingR)
+            {
+                isHoldingR = true;
+                if (AudioManager.Instance != null)
+                {
+                    AudioManager.Instance.PlayHoldRSound();
+                }
+            }
+
             holdRTimer += Time.deltaTime;
 
             float progress = Mathf.Clamp01(holdRTimer / holdRDuration);
@@ -66,6 +74,12 @@ public class PlayerReset : MonoBehaviour
         {
             isHoldingR = false;
             holdRTimer = 0f;
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.StopHoldRSound();
+            }
+
             OnHoldRCancelled?.Invoke();
         }
     }

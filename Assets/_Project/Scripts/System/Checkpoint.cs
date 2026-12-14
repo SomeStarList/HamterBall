@@ -41,7 +41,7 @@ public class Checkpoint : MonoBehaviour
         manager = checkpointManager;
         checkpointIndex = index;
     }
-    
+
     public Vector3 GetSpawnPosition()
     {
         return transform.position + transform.TransformDirection(spawnOffset);
@@ -78,6 +78,11 @@ public class Checkpoint : MonoBehaviour
             }
 
             isActivated = true;
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayCheckpoint();
+            }
 
             Vector3 worldSpawnPos = GetSpawnPosition();
             playerReset.SetSpawnPosition(worldSpawnPos);

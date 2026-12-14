@@ -117,6 +117,11 @@ public class GameManager : MonoBehaviour
 
         CurrentState = GameState.GameWin;
 
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayWin();
+        }
+
         float remainingTime = 0f;
         if (TimerManager.Instance != null)
         {
@@ -144,6 +149,14 @@ public class GameManager : MonoBehaviour
         if (CurrentState != GameState.Playing) return;
 
         CurrentState = GameState.GameOver;
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.StopTimerWarning();
+            AudioManager.Instance.StopHoldRSound();
+            AudioManager.Instance.PlayGameOver();
+        }
+
         UnlockCursor();
 
         if (gameOverPanel != null)
@@ -151,7 +164,7 @@ public class GameManager : MonoBehaviour
             gameOverPanel.SetActive(true);
         }
 
-        Debug.Log("[GameManager] Time's Up! GAME OVER!");
+        Debug.Log("[GameManager] Time's up! GAME OVER!");
     }
 
     public void RestartStage()
