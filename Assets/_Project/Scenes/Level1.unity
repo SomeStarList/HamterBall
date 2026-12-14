@@ -16052,6 +16052,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3857452640871091569, guid: 5805882ad5dc116448f059faea27ddad, type: 3}
+      propertyPath: bgmSource
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3857452640871091569, guid: 5805882ad5dc116448f059faea27ddad, type: 3}
+      propertyPath: sfxSource
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3857452640871091569, guid: 5805882ad5dc116448f059faea27ddad, type: 3}
+      propertyPath: stageBGMs.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

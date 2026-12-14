@@ -45,9 +45,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   sfxSource: {fileID: 0}
+  bgmSource: {fileID: 0}
+  MenuBGM: {fileID: 8300000, guid: 0fb1874882b1c1243b84932a660b0ddc, type: 3}
+  Level1BGM: {fileID: 8300000, guid: c1b467d9ff07a22499f40a5eee1d72cd, type: 3}
+  bgmVolume: 0.15
   BtnPopSound: {fileID: 8300000, guid: 41fb7d5e3ca7faa429aea1b7a0279fbe, type: 3}
   RespawnSound: {fileID: 8300000, guid: e494d11a351652d4f9be915ae400933a, type: 3}
   Checkpoint_FlagSound: {fileID: 8300000, guid: a83320f6ca832aa41bcd98c0937e2374, type: 3}
   WinSound: {fileID: 8300000, guid: ae449c83cef6f8b40ba1b67041e1e700, type: 3}
   GameOverSound: {fileID: 8300000, guid: bcdb3d88e1c70b341938d434c881880e, type: 3}
   TimerWarningSound: {fileID: 8300000, guid: 5769767a0e14e2b46a817417ed9afcb2, type: 3}
+  sfxVolume: 0.3
