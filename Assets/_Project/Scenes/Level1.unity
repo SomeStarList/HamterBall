@@ -18070,7 +18070,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6190820484458659604, guid: 290bf2af3b993364dbd8424beee6bd38, type: 3}
       propertyPath: StartTime
-      value: 15
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 6320113619454480001, guid: 290bf2af3b993364dbd8424beee6bd38, type: 3}
       propertyPath: m_Name
